@@ -6,6 +6,9 @@ struct MenuItem {
   int stock;
 };
 
+void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
+void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
+
 int main()
 {
   struct MenuItem items[5] = {
@@ -36,6 +39,15 @@ int main()
     },
   };
 
+  short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
+
+  printMenuItems(items, arrayLength);
+  
+  printf("\n\n");
+
+  sortMenuItems(items, arrayLength);
+
+  printMenuItems(items, arrayLength);
   // char mainLoopChoice;
 
   // do {
@@ -60,4 +72,29 @@ int main()
   // } while (mainLoopChoice != '3');
 
   return 0;
+}
+
+void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    for (int y = 0; y < arrayLength; y++) {
+      if (y + 1 == arrayLength) {
+        break;
+      }
+
+      if (pMenuItem[y].stock < pMenuItem[y + 1].stock) {
+        struct MenuItem tempMenuItem = pMenuItem[y];
+
+        pMenuItem[y] = pMenuItem[y + 1];
+        pMenuItem[y + 1] = tempMenuItem;
+      }
+    }
+  }
+}
+
+void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+  }
 }
