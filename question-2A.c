@@ -59,7 +59,5 @@ int main()
     };
   } while (mainLoopChoice != '3');
 
-  printf("%s\n", items[1].name);
-
   return 0;
 }
