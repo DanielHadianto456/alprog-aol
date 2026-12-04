@@ -51,6 +51,8 @@ int main()
   };
 
   short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
+  
+  sortMenuItems(items, arrayLength);
 
   do {
     printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
