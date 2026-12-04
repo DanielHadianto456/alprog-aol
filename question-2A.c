@@ -5,11 +5,13 @@ struct MenuItem {
   char name[100];
   int price;
   short int stock;
+  short int id;
 };
 
 void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
+void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -19,31 +21,38 @@ int main()
     {
       "Beng-beng",
       15000,
-      10
+      10,
+      0
     },
     {
       "Milo",
       20000,
-      6
+      6,
+      0
     },
     {
       "Kinder Joy",
       30000,
-      9
+      9,
+      0
     },
     {
       "Citato",
       16000,
-      3
+      3,
+      0
     },
     {
       "Snickers",
       25000,
-      13
+      13,
+      0
     },
   };
 
   short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
+  
+  sortMenuItems(items, arrayLength);
 
   do {
     printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
@@ -87,12 +96,14 @@ void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
       }
     }
   }
+
+  assignItemIds(pMenuItem, arrayLength);
 }
 
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
 {
   for (int i = 0; i < arrayLength; i++) {
-    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", pMenuItem[i].id, pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
   }
 }
 
@@ -112,5 +123,12 @@ void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength)
     }
 
     printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+  }
+}
+
+void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    pMenuItem[i].id = (i + 1);
   }
 }
