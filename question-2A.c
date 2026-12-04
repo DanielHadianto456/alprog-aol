@@ -49,10 +49,12 @@ int main()
       case '1': 
         {
           printf("foo1");
+          break;
         }
       case '2':
         {
           printf("foo2");
+          break;
         }
     };
   } while (mainLoopChoice != '3');
