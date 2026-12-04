@@ -94,6 +94,8 @@ void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
       }
     }
   }
+
+  assignItemIds(pMenuItem, arrayLength);
 }
 
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
