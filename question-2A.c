@@ -11,6 +11,8 @@ void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
+  char mainLoopChoice;
+
   struct MenuItem items[5] = {
     {
       "Beng-beng",
@@ -41,35 +43,26 @@ int main()
 
   short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
 
-  printMenuItems(items, arrayLength);
-  
-  printf("\n\n");
+  do {
+    printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
+    printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
 
-  sortMenuItems(items, arrayLength);
+    scanf("%c", &mainLoopChoice);
+    while(getchar() != '\n');
 
-  printMenuItems(items, arrayLength);
-  // char mainLoopChoice;
-
-  // do {
-  //   printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
-  //   printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
-  //
-  //   scanf("%c", &mainLoopChoice);
-  //   while(getchar() != '\n');
-  //
-  //   switch (mainLoopChoice) {
-  //     case '1': 
-  //       {
-  //         printf("foo1");
-  //         break;
-  //       }
-  //     case '2':
-  //       {
-  //         printf("foo2");
-  //         break;
-  //       }
-  //   };
-  // } while (mainLoopChoice != '3');
+    switch (mainLoopChoice) {
+      case '1': 
+        {
+          printf("foo1");
+          break;
+        }
+      case '2':
+        {
+          printf("foo2");
+          break;
+        }
+    };
+  } while (mainLoopChoice != '3');
 
   return 0;
 }
