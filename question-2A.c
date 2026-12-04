@@ -99,7 +99,7 @@ void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
 {
   for (int i = 0; i < arrayLength; i++) {
-    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", pMenuItem[i].id, pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
   }
 }
 
