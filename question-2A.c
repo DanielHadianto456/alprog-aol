@@ -11,6 +11,7 @@ struct MenuItem {
 void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
+void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -118,5 +119,12 @@ void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength)
     }
 
     printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+  }
+}
+
+void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    pMenuItem[i].id = (i + 1);
   }
 }
