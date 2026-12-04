@@ -3,7 +3,7 @@
 struct MenuItem {
   char name[100];
   int price;
-  int stock;
+  short int stock;
 };
 
 void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
@@ -14,28 +14,28 @@ int main()
   struct MenuItem items[5] = {
     {
       "Beng-beng",
-      10,
-      15000
+      15000,
+      10
     },
     {
       "Milo",
-      6,
-      20000
+      20000,
+      6
     },
     {
       "Kinder Joy",
-      9,
-      30000
+      30000,
+      9
     },
     {
       "Citato",
-      3,
-      16000
+      16000,
+      3
     },
     {
       "Snickers",
-      13,
-      25000
+      25000,
+      13
     },
   };
 
