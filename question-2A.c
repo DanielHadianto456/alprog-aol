@@ -36,6 +36,24 @@ int main()
     },
   };
 
+  char mainLoopChoice;
+
+  do {
+    printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
+    printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
+
+    switch (mainLoopChoice) {
+      case '1': 
+        {
+          
+        }
+      case '2':
+        {
+
+        }
+    };
+  } while (mainLoopChoice != '3');
+
   printf("%s\n", items[1].name);
 
   return 0;
