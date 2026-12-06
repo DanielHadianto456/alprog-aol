@@ -141,11 +141,32 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength)
 void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
 {
   FILE *file = fopen("file.txt", "r");
+  int recordsRead = 0;
+  int columnsRead = 0;
 
   if (file == NULL) {
     printf("Error Reading File\n");
     exit(1);
   }
+
+  do {
+    columnsRead = fscanf(file, 
+        "%49[^,],%hd,%d\n", 
+        pMenuItem[recordsRead].name, 
+        &pMenuItem[recordsRead].stock, 
+        &pMenuItem[recordsRead].price);
+
+    if (columnsRead == 3) {
+      recordsRead++;
+    }
+    else if (!feof(file)) {
+      printf("Wrong format encountered\n");
+      
+      fclose(file);
+      
+      exit(1);
+    }
+  } while (!feof(file));
 
   fclose(file);
 }
