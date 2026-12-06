@@ -148,7 +148,7 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
 
 void displayPaymentMethods()
 {
-  printf("Pilih Metode Pembayaran Anda:\n1. QRIS\n2. Debit\n3. Tunai");
+  printf("Pilih Metode Pembayaran Anda:\n1. QRIS\n2. Debit\n3. Tunai\n");
 }
 
 void handleDebitPayment()
