@@ -27,28 +27,28 @@ int main()
   populateItems(items, arrayLength);
   sortMenuItems(items, arrayLength);
 
-  do {
-    printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
-    printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
-
-    scanf("%c", &mainLoopChoice);
-    while(getchar() != '\n');
-
-    switch (mainLoopChoice) {
-      case '1': 
-        {
-          // printf("foo1");
-          searchMenuItem(items, arrayLength);
-
-          break;
-        }
-      case '2':
-        {
-          printf("foo2");
-          break;
-        }
-    };
-  } while (mainLoopChoice != '3');
+  // do {
+  //   printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
+  //   printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
+  //
+  //   scanf("%c", &mainLoopChoice);
+  //   while(getchar() != '\n');
+  //
+  //   switch (mainLoopChoice) {
+  //     case '1': 
+  //       {
+  //         // printf("foo1");
+  //         searchMenuItem(items, arrayLength);
+  //
+  //         break;
+  //       }
+  //     case '2':
+  //       {
+  //         printf("foo2");
+  //         break;
+  //       }
+  //   };
+  // } while (mainLoopChoice != '3');
 
   return 0;
 }
