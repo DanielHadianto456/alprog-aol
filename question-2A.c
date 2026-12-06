@@ -153,17 +153,26 @@ void displayPaymentMethods()
 
 void handleDebitPayment()
 {
-  char debitCardBuff[DEBIT_CARD_NUMBER + 1] = "";
+  char debitCardBuff[DEBIT_CARD_NUMBER + 2] = "";
 
   do {
     // while(getchar() != '\n');
 
-    printf("Masukkan nomor kartu debit anda: ");
+    printf("Masukkan nomor kartu debit anda (9 Digit): ");
     
-    scanf("%9[0-9]", debitCardBuff);
+    scanf("%10[0-9]", debitCardBuff);
     while(getchar() != '\n');
+
+    if (strlen(debitCardBuff) != DEBIT_CARD_NUMBER) {
+      if (strlen(debitCardBuff) > DEBIT_CARD_NUMBER) {
+        printf("Digit Kartu Debit Melebihi 9!\n");
+      }
+
+      continue;
+    }
   
-  } while (strlen(debitCardBuff) != DEBIT_CARD_NUMBER);
+    break;
+  } while (true);
 }
 
 void handleCashPayment()
