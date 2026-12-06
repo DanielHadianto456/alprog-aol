@@ -18,6 +18,7 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
 void displayPaymentMethods();
 void handleDebitPayment();
+void handleCashPayment();
 
 int main()
 {
@@ -160,4 +161,9 @@ void handleDebitPayment()
     while(getchar() != '\n');
   
   } while (strlen(debitCardBuff) != DEBIT_CARD_NUMBER);
+}
+
+void handleCashPayment()
+{
+  
 }
