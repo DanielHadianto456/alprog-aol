@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 struct MenuItem {
   char name[100];
@@ -12,6 +13,7 @@ void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
+void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -54,6 +56,7 @@ int main()
 
   short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
   
+  populateItems(items, arrayLength);
   sortMenuItems(items, arrayLength);
 
   do {
@@ -133,4 +136,16 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength)
   for (int i = 0; i < arrayLength; i++) {
     pMenuItem[i].id = (i + 1);
   }
+}
+
+void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  FILE *file = fopen("file.txt", "r");
+
+  if (file == NULL) {
+    printf("Error Reading File\n");
+    exit(1);
+  }
+
+  fclose(file);
 }
