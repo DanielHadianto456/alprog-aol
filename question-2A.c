@@ -16,7 +16,7 @@ void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
-void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
+void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength);
 void displayPaymentMethods();
 void handleDebitPayment();
 void handleCashPayment();
@@ -26,16 +26,17 @@ int main()
 {
   char mainLoopChoice;
 
-  struct MenuItem items[5] = {0};
+  struct MenuItem *items = NULL;
 
-  short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
+  short int arrayLength = 0;
   
-  populateItems(items, arrayLength);
+  populateItems(&items, &arrayLength);
   sortMenuItems(items, arrayLength);
 
   do {
     printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
     printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
+    printMenuItems(items, arrayLength);
 
     scanf("%c", &mainLoopChoice);
     while(getchar() != '\n');
@@ -112,23 +113,31 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength)
   }
 }
 
-void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
+void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength)
 {
   FILE *file = fopen("file.txt", "r");
   int recordsRead = 0;
   int columnsRead = 0;
+  struct MenuItem *tempPointer = NULL;
 
   if (file == NULL) {
     printf("Error Reading File\n");
     exit(1);
   }
 
+  tempPointer = malloc(sizeof(struct MenuItem));
+
+  if (tempPointer == NULL) {
+    printf("Error during malloc!\n");
+    exit(1);
+  }
+
   do {
     columnsRead = fscanf(file, 
         "%49[^,],%hd,%d\n", 
-        pMenuItem[recordsRead].name, 
-        &pMenuItem[recordsRead].stock, 
-        &pMenuItem[recordsRead].price);
+        tempPointer[recordsRead].name, 
+        &tempPointer[recordsRead].stock, 
+        &tempPointer[recordsRead].price);
 
     if (columnsRead != 3) {
       printf("Wrong format encountered!\n");
@@ -138,11 +147,17 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
     }
 
     if (feof(file)) {
+      // tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * recordsRead);
       break;
     }
 
     recordsRead++;
+    
+    *pArrayLength = recordsRead;
+    tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * (recordsRead + 1));
   } while (true);
+
+  *pMenuItem = tempPointer;
 
   fclose(file);
 }
