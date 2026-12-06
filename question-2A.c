@@ -17,38 +17,40 @@ int main()
 {
   char mainLoopChoice;
 
-  struct MenuItem items[5] = {
-    {
-      "Beng-beng",
-      15000,
-      10,
-      0
-    },
-    {
-      "Milo",
-      20000,
-      6,
-      0
-    },
-    {
-      "Kinder Joy",
-      30000,
-      9,
-      0
-    },
-    {
-      "Citato",
-      16000,
-      3,
-      0
-    },
-    {
-      "Snickers",
-      25000,
-      13,
-      0
-    },
-  };
+  struct MenuItem items[5] = {0};
+
+  // struct MenuItem items[5] = {
+  //   {
+  //     "Beng-beng",
+  //     15000,
+  //     10,
+  //     0
+  //   },
+  //   {
+  //     "Milo",
+  //     20000,
+  //     6,
+  //     0
+  //   },
+  //   {
+  //     "Kinder Joy",
+  //     30000,
+  //     9,
+  //     0
+  //   },
+  //   {
+  //     "Citato",
+  //     16000,
+  //     3,
+  //     0
+  //   },
+  //   {
+  //     "Snickers",
+  //     25000,
+  //     13,
+  //     0
+  //   },
+  // };
 
   short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
   
