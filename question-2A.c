@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 struct MenuItem {
-  char name[100];
+  char name[50];
   int price;
   short int stock;
   short int id;
