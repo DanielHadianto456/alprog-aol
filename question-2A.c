@@ -154,6 +154,12 @@ void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength)
     if (feof(file)) {
       tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * recordsRead);
 
+      if (tempPointer == NULL) {
+        printf("Error while reallocating\n");
+
+        exit(1);
+      }
+
       break;
     }
   } while (true);
