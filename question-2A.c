@@ -26,9 +26,9 @@ int main()
 {
   char mainLoopChoice;
 
-  struct MenuItem items[5] = {0};
+  struct MenuItem *items = NULL;
 
-  short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
+  short int arrayLength = 0;
   
   populateItems(items, arrayLength);
   sortMenuItems(items, arrayLength);
