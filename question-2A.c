@@ -156,7 +156,8 @@ void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength)
 
       if (tempPointer == NULL) {
         printf("Error while reallocating\n");
-
+        
+        fclose(file);
         exit(1);
       }
 
