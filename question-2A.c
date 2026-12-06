@@ -26,9 +26,9 @@ int main()
 {
   char mainLoopChoice;
 
-  struct MenuItem *items = NULL;
+  struct MenuItem items[5] = {0};
 
-  short int arrayLength = 0;
+  short int arrayLength = sizeof(items) / sizeof(struct MenuItem);
   
   populateItems(items, arrayLength);
   sortMenuItems(items, arrayLength);
@@ -130,17 +130,19 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
         &pMenuItem[recordsRead].stock, 
         &pMenuItem[recordsRead].price);
 
-    if (columnsRead == 3) {
-      recordsRead++;
-    }
-    else if (!feof(file)) {
-      printf("Wrong format encountered\n");
-      
+    if (columnsRead != 3) {
+      printf("Wrong format encountered!\n");
+
       fclose(file);
-      
       exit(1);
     }
-  } while (!feof(file));
+
+    if (feof(file)) {
+      break;
+    }
+
+    recordsRead++;
+  } while (true);
 
   fclose(file);
 }
