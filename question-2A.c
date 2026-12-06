@@ -14,6 +14,7 @@ void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
+void displayPaymentMethods();
 
 int main()
 {
@@ -136,4 +137,9 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
   } while (!feof(file));
 
   fclose(file);
+}
+
+void displayPaymentMethods()
+{
+  printf("Pilih Metode Pembayaran Anda:\n1. QRIS\n2. Debit\n3. Tunai");
 }
