@@ -117,7 +117,7 @@ void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength)
 {
   FILE *file = fopen("file.txt", "r");
   int recordsRead = 0;
-  int columnsRead = 0;
+  short int columnsRead = 0;
   struct MenuItem *tempPointer = NULL;
 
   if (file == NULL) {
@@ -146,15 +146,16 @@ void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength)
       exit(1);
     }
 
-    if (feof(file)) {
-      // tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * recordsRead);
-      break;
-    }
-
     recordsRead++;
     
     *pArrayLength = recordsRead;
     tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * (recordsRead + 1));
+
+    if (feof(file)) {
+      tempPointer = realloc(tempPointer, sizeof(struct MenuItem) * recordsRead);
+
+      break;
+    }
   } while (true);
 
   *pMenuItem = tempPointer;
