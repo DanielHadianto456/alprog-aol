@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #define DEBIT_CARD_NUMBER 9
 
@@ -165,5 +166,25 @@ void handleDebitPayment()
 
 void handleCashPayment()
 {
-  
+  unsigned int tempTotal = 50000; // change later, gotta use pointer
+  unsigned int cashInput = 0;
+
+  do {
+    printf("Total: Rp. %d\nIsi nominal: ", tempTotal);
+
+    scanf("%d", &cashInput);
+    while(getchar() != '\n');
+
+    if (cashInput < tempTotal) {
+      printf("Nominal yang dimasukkan tidak cukup!\n");
+      
+      continue;
+    }
+
+    if (cashInput > tempTotal) {
+      printf("Kembalian: Rp. %d\n", (cashInput - tempTotal));
+    }
+
+    break;
+  } while (true);
 }
