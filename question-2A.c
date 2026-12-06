@@ -149,5 +149,15 @@ void displayPaymentMethods()
 
 void handleDebitPayment()
 {
+  char debitCardBuff[DEBIT_CARD_NUMBER + 1] = "";
+
+  do {
+    // while(getchar() != '\n');
+
+    printf("Masukkan nomor kartu debit anda: ");
+    
+    scanf("%9[0-9]", debitCardBuff);
+    while(getchar() != '\n');
   
+  } while (strlen(debitCardBuff) != DEBIT_CARD_NUMBER);
 }
