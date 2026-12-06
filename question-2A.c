@@ -20,6 +20,7 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
 void displayPaymentMethods();
 void handleDebitPayment();
 void handleCashPayment();
+void handlePayment();
 
 int main()
 {
@@ -32,6 +33,7 @@ int main()
   populateItems(items, arrayLength);
   sortMenuItems(items, arrayLength);
 
+  handlePayment();
   // do {
   //   printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
   //   printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
@@ -187,4 +189,34 @@ void handleCashPayment()
 
     break;
   } while (true);
+}
+
+void handlePayment()
+{
+  char selectedPayment;
+
+  do {
+    displayPaymentMethods();
+    
+    scanf("%c", &selectedPayment);
+    while(getchar() != '\n');
+
+    switch (selectedPayment) {
+      case '1':
+        {
+          printf("Scan QRIS Berhasil!\n");          
+          break;
+        }
+      case '2':
+        {
+          handleDebitPayment();
+          break;
+        }
+      case '3':
+        {
+          handleCashPayment();
+          break;
+        }
+    }
+  } while (selectedPayment != '1' && selectedPayment != '2' && selectedPayment != '3');
 }
