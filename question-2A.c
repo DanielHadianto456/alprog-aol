@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
+#define DEBIT_CARD_NUMBER 9
 
 struct MenuItem {
   char name[50];
@@ -14,6 +17,10 @@ void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem *pMenuItem, short int arrayLength);
+void displayPaymentMethods();
+void handleDebitPayment();
+void handleCashPayment();
+void handlePayment();
 
 int main()
 {
@@ -136,4 +143,88 @@ void populateItems(struct MenuItem *pMenuItem, short int arrayLength)
   } while (!feof(file));
 
   fclose(file);
+}
+
+void displayPaymentMethods()
+{
+  printf("Pilih Metode Pembayaran Anda:\n1. QRIS\n2. Debit\n3. Tunai\n");
+}
+
+void handleDebitPayment()
+{
+  char debitCardBuff[DEBIT_CARD_NUMBER + 2] = "";
+
+  do {
+    // while(getchar() != '\n');
+
+    printf("Masukkan nomor kartu debit anda (9 Digit): ");
+    
+    scanf("%10[0-9]", debitCardBuff);
+    while(getchar() != '\n');
+
+    if (strlen(debitCardBuff) != DEBIT_CARD_NUMBER) {
+      if (strlen(debitCardBuff) > DEBIT_CARD_NUMBER) {
+        printf("Digit Kartu Debit Melebihi 9!\n");
+      }
+
+      continue;
+    }
+  
+    break;
+  } while (true);
+}
+
+void handleCashPayment()
+{
+  unsigned int tempTotal = 50000; // change later, gotta use pointer
+  unsigned int cashInput = 0;
+
+  do {
+    printf("Total: Rp. %d\nIsi nominal: ", tempTotal);
+
+    scanf("%d", &cashInput);
+    while(getchar() != '\n');
+
+    if (cashInput < tempTotal) {
+      printf("Nominal yang dimasukkan tidak cukup!\n");
+      
+      continue;
+    }
+
+    if (cashInput > tempTotal) {
+      printf("Kembalian: Rp. %d\n", (cashInput - tempTotal));
+    }
+
+    break;
+  } while (true);
+}
+
+void handlePayment()
+{
+  char selectedPayment;
+
+  do {
+    displayPaymentMethods();
+    
+    scanf("%c", &selectedPayment);
+    while(getchar() != '\n');
+
+    switch (selectedPayment) {
+      case '1':
+        {
+          printf("Scan QRIS Berhasil!\n");          
+          break;
+        }
+      case '2':
+        {
+          handleDebitPayment();
+          break;
+        }
+      case '3':
+        {
+          handleCashPayment();
+          break;
+        }
+    }
+  } while (selectedPayment != '1' && selectedPayment != '2' && selectedPayment != '3');
 }
