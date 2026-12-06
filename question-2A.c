@@ -2,6 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 
+#define DEBIT_CARD_NUMBER 9
+
 struct MenuItem {
   char name[50];
   int price;
