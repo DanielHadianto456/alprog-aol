@@ -21,6 +21,8 @@ void displayPaymentMethods();
 void handleDebitPayment();
 void handleCashPayment();
 void handlePayment();
+void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
+void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -38,14 +40,14 @@ int main()
     printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
     printMenuItems(items, arrayLength);
 
-    scanf("%c", &mainLoopChoice);
+    scanf(" %c", &mainLoopChoice);
     while(getchar() != '\n');
 
     switch (mainLoopChoice) {
       case '1': 
         {
           // printf("foo1");
-          searchMenuItem(items, arrayLength);
+          buyMenuItem(items, arrayLength);
 
           break;
         }
@@ -252,4 +254,62 @@ void handlePayment()
         }
     }
   } while (selectedPayment != '1' && selectedPayment != '2' && selectedPayment != '3');
+}
+
+void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
+  short int pilihId;
+  short int kuantitas;
+  int indexBarang = -1;
+
+  do {
+    printf("Masukkan Id barang yang ingin kamu beli : ");
+    scanf("%hd", &pilihId);
+    while(getchar() != '\n');
+
+    for (int i = 0; i < arrayLength; i++) {
+      if(pMenuItem[i].id == pilihId) {
+        indexBarang = i;
+        break;
+      }
+    }
+    if(indexBarang == -1) {
+      printf("Id tidak ditemukan.\n");
+    }
+  } while(indexBarang == -1);
+
+  if(pMenuItem[indexBarang].stock == 0) {
+    printf("Stok %s sedang habis.\n", pMenuItem[indexBarang].name);
+    return;
+  }
+
+  do {
+    printf("Masukkan jumlah %s yang ingin dibeli : ", pMenuItem[indexBarang].name);
+    scanf("%hd", &kuantitas);
+    while(getchar() != '\n');
+
+    if(kuantitas > pMenuItem[indexBarang].stock) {
+      printf("Kuantitas melebihi stok yang tersedia.\n");
+    } else if(kuantitas <= 0) {
+      printf("kuantitas minimal 1. Silahkan input ulang.\n");
+    }
+  } while(kuantitas > pMenuItem[indexBarang].stock || kuantitas <= 0);
+
+  pMenuItem[indexBarang].stock -= kuantitas;
+  printf("Berhasil membeli %hd %s, sisa stok : %hd\n", kuantitas, pMenuItem[indexBarang].name, pMenuItem[indexBarang].stock);
+
+  saveItemsToFile(pMenuItem, arrayLength);
+}
+
+void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength) {
+  FILE *file = fopen("file.txt", "w");
+  if(file == NULL) {
+    printf("Error updating file.\n");
+    return;
+  }
+
+  for(int i = 0; i < arrayLength; i++) {
+    fprintf(file, "%s,%hd,%d\n", pMenuItem[i].name, pMenuItem[i].stock, pMenuItem[i].price);
+  }
+
+  fclose(file);
 }
