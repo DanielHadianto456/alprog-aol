@@ -4,6 +4,7 @@
 #include <stdbool.h>
 
 #define DEBIT_CARD_NUMBER 9
+#define LINE "+----+--------------------+------------+-------+\n"
 
 struct MenuItem {
   char name[50];
@@ -24,6 +25,13 @@ void handlePayment();
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
+void clearScreen();                                                                      // tambahan coding
+void pauseScreen();                                                                      // tambahan coding
+void printHeader(const char *title);                                                     // tambahan coding
+void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);                 // tambahan coding
+
+
+
 int main()
 {
   char mainLoopChoice;
@@ -38,7 +46,11 @@ int main()
   do {
     printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
     printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
-    printMenuItems(items, arrayLength);
+    // printMenuItems(items, arrayLength);
+    printHeader("Daftar Item");
+    printItemsTable(items, arrayLength);
+    pauseScreen();
+    
 
     scanf(" %c", &mainLoopChoice);
     while(getchar() != '\n');
@@ -48,6 +60,7 @@ int main()
         {
           // printf("foo1");
           buyMenuItem(items, arrayLength);
+          clearScreen();
 
           break;
         }
@@ -312,4 +325,36 @@ void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength) {
   }
 
   fclose(file);
+}
+
+void clearScreen()
+{
+  printf("\033[2J\033[H");
+  fflush(stdout);
+}
+
+void pauseScreen()
+{
+  printf("\nPilih opsi yang tersedia: ");
+  while(getchar() != '\n');
+}
+
+void printHeader(const char *title)
+{
+  printf("=====================================\n");
+  printf("  %s\n", title);
+  printf("=====================================\n");
+}
+
+void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  printf(LINE);
+  printf("| %-2s | %-18s | %-10s | %-5s |\n", "ID", "Nama", "Harga", "Stok");
+  printf(LINE);
+
+  for (int i = 0; i < arrayLength; i++) {
+    printf("| %-2d | %-18s | Rp %7d | %-5hd |\n", pMenuItem[i].id, pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
+  }
+
+  printf(LINE);
 }
