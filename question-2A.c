@@ -25,10 +25,10 @@ void handlePayment();
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
-void clearScreen();                                                                      // tambahan coding
-void pauseScreen();                                                                      // tambahan coding
-void printHeader(const char *title);                                                     // tambahan coding
-void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);                 // tambahan coding
+void clearScreen();
+void pauseScreen();
+void printHeader(const char *title);
+void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
 
 
 
