@@ -1,4 +1,4 @@
-testing,18,200
+testing,16,200
 Snickers,13,25000
 Beng Beng,10,15000
 Kinder Joy,9,30000
