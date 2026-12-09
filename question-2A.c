@@ -52,7 +52,7 @@ int main()
     pauseScreen();
     
 
-    scanf(" %c", &mainLoopChoice);
+    scanf("%c", &mainLoopChoice);
     while(getchar() != '\n');
 
     switch (mainLoopChoice) {
@@ -336,7 +336,7 @@ void clearScreen()
 void pauseScreen()
 {
   printf("\nPilih opsi yang tersedia: ");
-  while(getchar() != '\n');
+  // while(getchar() != '\n');
 }
 
 void printHeader(const char *title)
