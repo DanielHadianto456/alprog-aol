@@ -49,8 +49,6 @@ int main()
     // printMenuItems(items, arrayLength);
     printHeader("Daftar Item");
     printItemsTable(items, arrayLength);
-    printf("\nSilahkan pilih opsi-opsi berikut:\n");
-    printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
     pauseScreen();
 
     scanf("%c", &mainLoopChoice);
@@ -336,7 +334,9 @@ void clearScreen()
 
 void pauseScreen()
 {
-  printf("\nPilih opsi yang tersedia: ");
+  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Restock Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut:\n");
+    // printf("");
+    // printf("");    
   // while(getchar() != '\n');
 }
 
