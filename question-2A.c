@@ -44,7 +44,7 @@ int main()
   sortMenuItems(items, arrayLength);
 
   do {
-    printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
+    printf("\nSelamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
     printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
     // printMenuItems(items, arrayLength);
     printHeader("Daftar Item");
