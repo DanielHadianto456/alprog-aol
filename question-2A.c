@@ -394,5 +394,34 @@ void printAdminMenu()
 }
 
 void handleAdminFlow() {
-  printAdminMenu();
+  char option;
+
+  do {
+    printAdminMenu();
+    
+    printf("Select an option: ");
+    scanf("%c", &option);
+    while(getchar() != '\n');
+
+    switch (option) {
+      case '1':
+        {
+          printf("foo1\n");
+          break;
+        }
+      case '2':
+        {
+          printf("foo2\n");
+          break;
+        }
+      case '3':
+        {
+          printf("foo3\n");
+          break;
+        }
+    }
+
+  } while(option != '4');
+
+  idleInput();
 }
