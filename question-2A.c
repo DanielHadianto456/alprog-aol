@@ -30,7 +30,7 @@ void pauseScreen();
 void printHeader(const char *title);
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
 
-
+void idleInput();
 
 int main()
 {
@@ -57,10 +57,8 @@ int main()
     switch (mainLoopChoice) {
       case '1': 
         {
-          // printf("foo1");
           buyMenuItem(items, arrayLength);
-          // handlePayment();
-          clearScreen();
+          idleInput();
 
           break;
         }
@@ -357,4 +355,11 @@ void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
   }
 
   printf(LINE);
+}
+
+void idleInput()
+{
+  printf("\nPress enter to continue...\n\n");
+
+  getchar();
 }
