@@ -34,6 +34,7 @@ void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
 void idleInput();
 
 bool isAdmin();
+void printAdminMenu();
 
 int main()
 {
@@ -69,9 +70,11 @@ int main()
         {
           if (!isAdmin()) {
             printf("\nNot an admin!\n");
+            idleInput();
+          } else{
+            printAdminMenu();
           }
 
-          idleInput();
           break;
         }
     };
@@ -382,3 +385,9 @@ bool isAdmin()
 
   return strcmp(passBuff, ADMIN_PASS) == 0 ? true : false;
 }
+
+void printAdminMenu()
+{
+  clearScreen();
+  printf("Welcome Admin!\nPlease choose any of the available options!\n1. Auto Restock Items\n2. Add a new item\n3. Delete an Item\n4. Exit\n");
+} 
