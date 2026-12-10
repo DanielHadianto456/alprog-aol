@@ -59,6 +59,7 @@ int main()
         {
           // printf("foo1");
           buyMenuItem(items, arrayLength);
+          handlePayment();
           clearScreen();
 
           break;
