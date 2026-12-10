@@ -1,6 +1,6 @@
-Snickers,11,25000
-testing,11,200
-Beng Beng,9,15000
-Kinder Joy,9,30000
+Beng Beng,10,15000
 Milo,6,20000
+Kinder Joy,9,30000
 Citato,3,16000
+Snickers,13,25000
+testing,20,200
