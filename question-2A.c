@@ -334,7 +334,7 @@ void clearScreen()
 
 void pauseScreen()
 {
-  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Restock Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
+  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Ubah Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
 }
 
 void printHeader(const char *title)
