@@ -216,23 +216,22 @@ void handleDebitPayment()
 
 void handleCashPayment(int grandTotal)
 {
-  unsigned int tempTotal = 50000; // change later, gotta use pointer
-  unsigned int cashInput = 0;
+  int cashInput = 0;
 
   do {
-    printf("Total: Rp. %d\nIsi nominal: ", tempTotal);
+    printf("Total: Rp. %d\nIsi nominal: ", grandTotal);
 
     scanf("%d", &cashInput);
     while(getchar() != '\n');
 
-    if (cashInput < tempTotal) {
+    if (cashInput < grandTotal) {
       printf("Nominal yang dimasukkan tidak cukup!\n");
       
       continue;
     }
 
-    if (cashInput > tempTotal) {
-      printf("Kembalian: Rp. %d\n", (cashInput - tempTotal));
+    if (cashInput > grandTotal) {
+      printf("Kembalian: Rp. %d\n", (cashInput - grandTotal));
     }
 
     break;
@@ -307,6 +306,8 @@ void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
     }
   } while(kuantitas > pMenuItem[indexBarang].stock || kuantitas <= 0);
 
+  handlePayment(pMenuItem[indexBarang].price);
+  
   pMenuItem[indexBarang].stock -= kuantitas;
   printf("Berhasil membeli %hd %s, sisa stok : %hd\n", kuantitas, pMenuItem[indexBarang].name, pMenuItem[indexBarang].stock);
 
