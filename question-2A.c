@@ -5,6 +5,7 @@
 
 #define DEBIT_CARD_NUMBER 9
 #define LINE "+----+--------------------+------------+-------+\n"
+#define ADMIN_PASS "admin123"
 
 struct MenuItem {
   char name[50];
@@ -31,6 +32,8 @@ void printHeader(const char *title);
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
 
 void idleInput();
+
+bool isAdmin();
 
 int main()
 {
@@ -64,7 +67,11 @@ int main()
         }
       case '2':
         {
-          printf("foo2");
+          if (!isAdmin()) {
+            printf("\nNot an admin!\n");
+          }
+
+          idleInput();
           break;
         }
     };
@@ -362,4 +369,16 @@ void idleInput()
   printf("\nPress enter to continue...\n\n");
 
   getchar();
+}
+
+bool isAdmin()
+{
+  char passBuff[32] = "";
+
+  printf("\nHanya ADMIN saja yang boleh mengubah barang\n\nMasukkan password: ");
+  
+  scanf("%31s", passBuff);
+  while(getchar() != '\n');
+
+  return strcmp(passBuff, ADMIN_PASS) == 0 ? true : false;
 }
