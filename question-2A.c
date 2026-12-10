@@ -20,8 +20,8 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength);
 void displayPaymentMethods();
 void handleDebitPayment();
-void handleCashPayment();
-void handlePayment();
+void handleCashPayment(int grandTotal);
+void handlePayment(int grandTotal);
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
@@ -59,7 +59,7 @@ int main()
         {
           // printf("foo1");
           buyMenuItem(items, arrayLength);
-          handlePayment();
+          // handlePayment();
           clearScreen();
 
           break;
@@ -214,7 +214,7 @@ void handleDebitPayment()
   } while (true);
 }
 
-void handleCashPayment()
+void handleCashPayment(int grandTotal)
 {
   unsigned int tempTotal = 50000; // change later, gotta use pointer
   unsigned int cashInput = 0;
@@ -239,7 +239,7 @@ void handleCashPayment()
   } while (true);
 }
 
-void handlePayment()
+void handlePayment(int grandTotal)
 {
   char selectedPayment;
 
@@ -262,7 +262,7 @@ void handlePayment()
         }
       case '3':
         {
-          handleCashPayment();
+          handleCashPayment(grandTotal);
           break;
         }
     }
