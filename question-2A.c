@@ -35,6 +35,7 @@ void idleInput();
 
 bool isAdmin();
 void printAdminMenu();
+void handleAdminFlow();
 
 int main()
 {
@@ -72,7 +73,7 @@ int main()
             printf("\nNot an admin!\n");
             idleInput();
           } else{
-            printAdminMenu();
+            handleAdminFlow();
           }
 
           break;
@@ -390,4 +391,8 @@ void printAdminMenu()
 {
   clearScreen();
   printf("Welcome Admin!\nPlease choose any of the available options!\n1. Auto Restock Items\n2. Add a new item\n3. Delete an Item\n4. Exit\n");
-} 
+}
+
+void handleAdminFlow() {
+  printAdminMenu();
+}
