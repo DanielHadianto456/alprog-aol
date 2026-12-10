@@ -57,11 +57,8 @@ int main()
     switch (mainLoopChoice) {
       case '1': 
         {
-          // printf("foo1");
           buyMenuItem(items, arrayLength);
           idleInput();
-          // handlePayment();
-          // clearScreen();
 
           break;
         }
