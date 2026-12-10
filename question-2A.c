@@ -20,8 +20,8 @@ void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength);
 void displayPaymentMethods();
 void handleDebitPayment();
-void handleCashPayment();
-void handlePayment();
+void handleCashPayment(int grandTotal);
+void handlePayment(int grandTotal);
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
@@ -59,7 +59,7 @@ int main()
         {
           // printf("foo1");
           buyMenuItem(items, arrayLength);
-          handlePayment();
+          // handlePayment();
           clearScreen();
 
           break;
@@ -214,32 +214,31 @@ void handleDebitPayment()
   } while (true);
 }
 
-void handleCashPayment()
+void handleCashPayment(int grandTotal)
 {
-  unsigned int tempTotal = 50000; // change later, gotta use pointer
-  unsigned int cashInput = 0;
+  int cashInput = 0;
 
   do {
-    printf("Total: Rp. %d\nIsi nominal: ", tempTotal);
+    printf("Total: Rp. %d\nIsi nominal: ", grandTotal);
 
     scanf("%d", &cashInput);
     while(getchar() != '\n');
 
-    if (cashInput < tempTotal) {
+    if (cashInput < grandTotal) {
       printf("Nominal yang dimasukkan tidak cukup!\n");
       
       continue;
     }
 
-    if (cashInput > tempTotal) {
-      printf("Kembalian: Rp. %d\n", (cashInput - tempTotal));
+    if (cashInput > grandTotal) {
+      printf("Kembalian: Rp. %d\n", (cashInput - grandTotal));
     }
 
     break;
   } while (true);
 }
 
-void handlePayment()
+void handlePayment(int grandTotal)
 {
   char selectedPayment;
 
@@ -262,7 +261,7 @@ void handlePayment()
         }
       case '3':
         {
-          handleCashPayment();
+          handleCashPayment(grandTotal);
           break;
         }
     }
@@ -307,6 +306,8 @@ void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
     }
   } while(kuantitas > pMenuItem[indexBarang].stock || kuantitas <= 0);
 
+  handlePayment(pMenuItem[indexBarang].price);
+  
   pMenuItem[indexBarang].stock -= kuantitas;
   printf("Berhasil membeli %hd %s, sisa stok : %hd\n", kuantitas, pMenuItem[indexBarang].name, pMenuItem[indexBarang].stock);
 
