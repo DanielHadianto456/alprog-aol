@@ -44,13 +44,12 @@ int main()
   sortMenuItems(items, arrayLength);
 
   do {
-    printf("Selamat Datang di Smart Vending Machine!\nSilahkan pilih opsi-opsi berikut:\n");
-    printf("1. Beli Barang\n2. Restock Barang\n3. Keluar\n");    
+    clearScreen();
+    printf("\nSelamat Datang di Smart Vending Machine!\n");
     // printMenuItems(items, arrayLength);
     printHeader("Daftar Item");
     printItemsTable(items, arrayLength);
     pauseScreen();
-    
 
     scanf("%c", &mainLoopChoice);
     while(getchar() != '\n');
@@ -60,6 +59,7 @@ int main()
         {
           // printf("foo1");
           buyMenuItem(items, arrayLength);
+          handlePayment();
           clearScreen();
 
           break;
@@ -335,8 +335,7 @@ void clearScreen()
 
 void pauseScreen()
 {
-  printf("\nPilih opsi yang tersedia: ");
-  // while(getchar() != '\n');
+  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Restock Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
 }
 
 void printHeader(const char *title)
