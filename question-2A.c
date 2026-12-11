@@ -36,6 +36,7 @@ void idleInput();
 bool isAdmin();
 void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
 void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength);
+void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 
 int main()
 {
@@ -425,4 +426,26 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength) {
   } while(option != '4');
 
   idleInput();
+}
+
+void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
+{
+  struct MenuItem *temp = *pMenuItem;
+  *arrayLength += 1;
+
+  temp = realloc(temp, sizeof(struct MenuItem) * (*arrayLength));
+
+  if (temp == NULL) {
+    printf("Error while reallocating for a new item!\n");
+    exit(1);
+  }
+
+  // printf("\nInput your item name (Max 49 Characters): ");
+  // scanf("%49[^\n]", temp[*arrayLength - 1].name);
+  //
+  //
+  // do {
+  //   printf("\nInput your item's initial stock: ");
+  //   scanf("%49[^\n]", temp[*arrayLength - 1].name);
+  // } while ();
 }
