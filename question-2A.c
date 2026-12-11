@@ -35,7 +35,7 @@ void idleInput();
 
 bool isAdmin();
 void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
-void handleAdminFlow(struct MenuItem *pMenuItem, short int arrayLength);
+void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -73,7 +73,7 @@ int main()
             printf("\nNot an admin!\n");
             idleInput();
           } else{
-            handleAdminFlow(items, arrayLength);
+            handleAdminFlow(&items, arrayLength);
           }
 
           break;
@@ -394,11 +394,11 @@ void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength)
   printf("Welcome Admin!\nPlease choose any of the available options!\n1. Auto Restock Items\n2. Add a new item\n3. Delete an Item\n4. Exit\n");
 }
 
-void handleAdminFlow(struct MenuItem *pMenuItem, short int arrayLength) {
+void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength) {
   char option;
 
   do {
-    printAdminMenu(pMenuItem, arrayLength);
+    printAdminMenu(*pMenuItem, arrayLength);
     
     printf("Select an option: ");
     scanf("%c", &option);
