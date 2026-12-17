@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -35,8 +36,9 @@ void idleInput();
 
 bool isAdmin();
 void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
-void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength);
+void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength);
 void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
+void assignNewItemName(struct MenuItem *pMenuItem, short int arrayLength);
 
 int main()
 {
@@ -74,7 +76,7 @@ int main()
             printf("\nNot an admin!\n");
             idleInput();
           } else{
-            handleAdminFlow(&items, arrayLength);
+            handleAdminFlow(&items, &arrayLength);
           }
 
           break;
@@ -395,11 +397,11 @@ void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength)
   printf("Welcome Admin!\nPlease choose any of the available options!\n1. Auto Restock Items\n2. Add a new item\n3. Delete an Item\n4. Exit\n");
 }
 
-void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength) {
+void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
   char option;
 
   do {
-    printAdminMenu(*pMenuItem, arrayLength);
+    printAdminMenu(*pMenuItem, *arrayLength);
     
     printf("Select an option: ");
     scanf("%c", &option);
@@ -413,7 +415,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int arrayLength) {
         }
       case '2':
         {
-          printf("foo2\n");
+          addNewItem(pMenuItem, arrayLength);
           break;
         }
       case '3':
@@ -440,6 +442,10 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
     exit(1);
   }
 
+  assignNewItemName(temp, *arrayLength);
+
+  printf("\n%s\n", temp[*arrayLength - 1].name);
+
   // printf("\nInput your item name (Max 49 Characters): ");
   // scanf("%49[^\n]", temp[*arrayLength - 1].name);
   //
@@ -448,4 +454,21 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   //   printf("\nInput your item's initial stock: ");
   //   scanf("%49[^\n]", temp[*arrayLength - 1].name);
   // } while ();
+}
+
+void assignNewItemName(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  char nameBuff[50] = "";
+  size_t stringLength = 0;
+
+  do {
+    printf("\nInput your item name (Max 48 Characters): ");
+    scanf("%48[^\n]", nameBuff);
+    
+    while(getchar() != '\n');
+
+    stringLength = strlen(nameBuff);
+  } while (stringLength < 1 || stringLength > 49);
+
+  strcpy(pMenuItem[arrayLength - 1].name, nameBuff);
 }
