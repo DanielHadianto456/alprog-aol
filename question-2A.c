@@ -41,6 +41,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
 void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
 void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
+void saveNewItem(struct MenuItem *pMenuItem, short int index);
 
 int main()
 {
@@ -448,6 +449,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   assignNewItemName(temp, targetIndex);
   assignNewItemStock(temp, targetIndex);
   assignNewItemPrice(temp, targetIndex);
+  saveNewItem(temp, targetIndex);
   // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
@@ -506,4 +508,21 @@ void assignNewItemPrice(struct MenuItem *pMenuItem, short int index)
   } while (priceBuff < 1);
   
   pMenuItem[index].price = priceBuff;
+}
+
+void saveNewItem(struct MenuItem *pMenuItem, short int index)
+{
+  FILE *file = fopen("file.txt", "a");
+  
+  if (file == NULL) {
+    printf("Gagal menyimpan item baru!\n");
+    exit(1);
+  }
+
+  if (fprintf(file, "%s,%hd,%d", pMenuItem[index].name, pMenuItem[index].stock, pMenuItem[index].price) < 0) {
+    printf("Terjadi keasalahan saat menyimpan item baru!\n");
+    exit(1);
+  }
+
+  fclose(file);
 }
