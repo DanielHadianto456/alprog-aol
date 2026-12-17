@@ -39,6 +39,7 @@ void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
 void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength);
 void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
+void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
 
 int main()
 {
@@ -444,7 +445,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   }
 
   assignNewItemName(temp, targetIndex);
-
+  assignNewItemStock(temp, targetIndex);
   // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
@@ -473,4 +474,19 @@ void assignNewItemName(struct MenuItem *pMenuItem, short int index)
   } while (stringLength < 1 || stringLength > 49);
 
   strcpy(pMenuItem[index].name, nameBuff);
+}
+
+void assignNewItemStock(struct MenuItem *pMenuItem, short int index)
+{
+  short int stockBuff = 0;
+
+  do {
+    printf("\nIsi stok: ");
+    scanf("%hd", &stockBuff);
+    
+    while(getchar() != '\n');
+
+  } while (stockBuff < 1);
+  
+  pMenuItem[index].stock = stockBuff;
 }
