@@ -40,6 +40,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength);
 void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
 void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
+void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
 
 int main()
 {
@@ -446,6 +447,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
 
   assignNewItemName(temp, targetIndex);
   assignNewItemStock(temp, targetIndex);
+  assignNewItemPrice(temp, targetIndex);
   // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
@@ -489,4 +491,19 @@ void assignNewItemStock(struct MenuItem *pMenuItem, short int index)
   } while (stockBuff < 1);
   
   pMenuItem[index].stock = stockBuff;
+}
+
+void assignNewItemPrice(struct MenuItem *pMenuItem, short int index)
+{
+  int priceBuff = 0;
+
+  do {
+    printf("\nTulis harga: ");
+    scanf("%d", &priceBuff);
+    
+    while(getchar() != '\n');
+
+  } while (priceBuff < 1);
+  
+  pMenuItem[index].price = priceBuff;
 }
