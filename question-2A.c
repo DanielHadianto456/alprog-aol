@@ -363,6 +363,7 @@ void printHeader(const char *title)
 
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
 {
+  sortMenuItems(pMenuItem, arrayLength);
   printf(LINE);
   printf("| %-2s | %-18s | %-10s | %-5s |\n", "ID", "Nama", "Harga", "Stok");
   printf(LINE);
