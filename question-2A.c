@@ -396,7 +396,7 @@ void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength)
 {
   clearScreen();
   printItemsTable(pMenuItem, arrayLength);
-  printf("Welcome Admin!\nPlease choose any of the available options!\n1. Auto Restock Items\n2. Add a new item\n3. Delete an Item\n4. Exit\n");
+  printf("Selamat Datang, Admin!\nPilih salah satu menu yang ada!\n1. Restok item\n2. Tambah item baru\n3. Hapus item\n4. Exit\n");
 }
 
 void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
@@ -405,7 +405,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
   do {
     printAdminMenu(*pMenuItem, *arrayLength);
     
-    printf("Select an option: ");
+    printf("Pilih menu: ");
     scanf("%c", &option);
     while(getchar() != '\n');
 
@@ -441,7 +441,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   temp = realloc(temp, sizeof(struct MenuItem) * (*arrayLength));
 
   if (temp == NULL) {
-    printf("Error while reallocating for a new item!\n");
+    printf("Gagal membuat item baru!\n");
     exit(1);
   }
 
@@ -467,7 +467,7 @@ void assignNewItemName(struct MenuItem *pMenuItem, short int index)
   size_t stringLength = 0;
 
   do {
-    printf("\nInput your item name (Max 48 Characters): ");
+    printf("\nTulis nama item yang ingin ditambahkan (Max 48 karakter): ");
     scanf("%48[^\n]", nameBuff);
     
     while(getchar() != '\n');
