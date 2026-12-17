@@ -446,6 +446,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
 
   printf("\n%s\n", temp[*arrayLength - 1].name);
 
+  *pMenuItem = temp;
   // printf("\nInput your item name (Max 49 Characters): ");
   // scanf("%49[^\n]", temp[*arrayLength - 1].name);
   //
