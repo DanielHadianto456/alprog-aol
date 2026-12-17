@@ -38,7 +38,7 @@ bool isAdmin();
 void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
 void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength);
 void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
-void assignNewItemName(struct MenuItem *pMenuItem, short int arrayLength);
+void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
 
 int main()
 {
@@ -434,6 +434,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
 {
   struct MenuItem *temp = *pMenuItem;
   *arrayLength += 1;
+  short int targetIndex = *arrayLength - 1;
 
   temp = realloc(temp, sizeof(struct MenuItem) * (*arrayLength));
 
@@ -442,9 +443,9 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
     exit(1);
   }
 
-  assignNewItemName(temp, *arrayLength);
+  assignNewItemName(temp, targetIndex);
 
-  printf("\n%s\n", temp[*arrayLength - 1].name);
+  // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
   // printf("\nInput your item name (Max 49 Characters): ");
@@ -457,7 +458,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   // } while ();
 }
 
-void assignNewItemName(struct MenuItem *pMenuItem, short int arrayLength)
+void assignNewItemName(struct MenuItem *pMenuItem, short int index)
 {
   char nameBuff[50] = "";
   size_t stringLength = 0;
@@ -471,5 +472,5 @@ void assignNewItemName(struct MenuItem *pMenuItem, short int arrayLength)
     stringLength = strlen(nameBuff);
   } while (stringLength < 1 || stringLength > 49);
 
-  strcpy(pMenuItem[arrayLength - 1].name, nameBuff);
+  strcpy(pMenuItem[index].name, nameBuff);
 }
