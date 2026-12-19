@@ -48,7 +48,7 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
-void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag);
+void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, char flag);
 void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index);
 
 int main()
@@ -422,7 +422,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          handleRestockOrRemove(*pMenuItem, *arrayLength, RESTOCK_ITEM_FLAG);
+          handleRestockOrRemove(*pMenuItem, arrayLength, RESTOCK_ITEM_FLAG);
           break;
         }
       case '2':
@@ -598,7 +598,7 @@ void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index)
   *arrayLength -= 1;
 }
 
-void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag)
+void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, char flag)
 {
   int itemIdBuff = 0;
   int itemIndexBuff = -1;
@@ -609,7 +609,7 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, ch
     scanf("%d", &itemIdBuff);
     while(getchar() != '\n');
 
-    itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
+    itemIndexBuff = findItemIndex(menuItems, *arrayLength, itemIdBuff); 
   } while (itemIndexBuff < 0);
 
   switch (flag) {
@@ -629,5 +629,5 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, ch
       }
   }
 
-  saveWriteNewItem(menuItems, arrayLength);
+  saveWriteNewItem(menuItems, *arrayLength);
 }
