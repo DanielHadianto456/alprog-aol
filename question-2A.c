@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -5,6 +6,7 @@
 
 #define DEBIT_CARD_NUMBER 9
 #define LINE "+----+--------------------+------------+-------+\n"
+#define ADMIN_PASS "admin123"
 
 struct MenuItem {
   char name[50];
@@ -31,6 +33,15 @@ void printHeader(const char *title);
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
 
 void idleInput();
+
+bool isAdmin();
+void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
+void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength);
+void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
+void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
+void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
+void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
+void saveNewItem(struct MenuItem *pMenuItem, short int index);
 
 int main()
 {
@@ -64,7 +75,13 @@ int main()
         }
       case '2':
         {
-          printf("foo2");
+          if (!isAdmin()) {
+            printf("\nNot an admin!\n");
+            idleInput();
+          } else{
+            handleAdminFlow(&items, &arrayLength);
+          }
+
           break;
         }
     };
@@ -334,7 +351,7 @@ void clearScreen()
 
 void pauseScreen()
 {
-  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Restock Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
+  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Ubah Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
 }
 
 void printHeader(const char *title)
@@ -346,6 +363,7 @@ void printHeader(const char *title)
 
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
 {
+  sortMenuItems(pMenuItem, arrayLength);
   printf(LINE);
   printf("| %-2s | %-18s | %-10s | %-5s |\n", "ID", "Nama", "Harga", "Stok");
   printf(LINE);
@@ -362,4 +380,150 @@ void idleInput()
   printf("\nPress enter to continue...\n\n");
 
   getchar();
+}
+
+bool isAdmin()
+{
+  char passBuff[32] = "";
+
+  printf("\nHanya ADMIN saja yang boleh mengubah barang\n\nMasukkan password: ");
+  
+  scanf("%31s", passBuff);
+  while(getchar() != '\n');
+
+  return strcmp(passBuff, ADMIN_PASS) == 0 ? true : false;
+}
+
+void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength)
+{
+  clearScreen();
+  printItemsTable(pMenuItem, arrayLength);
+  printf("Selamat Datang, Admin!\nPilih salah satu menu yang ada!\n1. Restok item\n2. Tambah item baru\n3. Hapus item\n4. Exit\n");
+}
+
+void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
+  char option;
+
+  do {
+    printAdminMenu(*pMenuItem, *arrayLength);
+    
+    printf("Pilih menu: ");
+    scanf("%c", &option);
+    while(getchar() != '\n');
+
+    switch (option) {
+      case '1':
+        {
+          printf("foo1\n");
+          break;
+        }
+      case '2':
+        {
+          addNewItem(pMenuItem, arrayLength);
+          break;
+        }
+      case '3':
+        {
+          printf("foo3\n");
+          break;
+        }
+    }
+
+  } while(option != '4');
+
+  idleInput();
+}
+
+void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
+{
+  struct MenuItem *temp = *pMenuItem;
+  *arrayLength += 1;
+  short int targetIndex = *arrayLength - 1;
+
+  temp = realloc(temp, sizeof(struct MenuItem) * (*arrayLength));
+
+  if (temp == NULL) {
+    printf("Gagal membuat item baru!\n");
+    exit(1);
+  }
+
+  assignNewItemName(temp, targetIndex);
+  assignNewItemStock(temp, targetIndex);
+  assignNewItemPrice(temp, targetIndex);
+  saveNewItem(temp, targetIndex);
+  // printf("\n%s\n", temp[*arrayLength - 1].name);
+
+  *pMenuItem = temp;
+  // printf("\nInput your item name (Max 49 Characters): ");
+  // scanf("%49[^\n]", temp[*arrayLength - 1].name);
+  //
+  //
+  // do {
+  //   printf("\nInput your item's initial stock: ");
+  //   scanf("%49[^\n]", temp[*arrayLength - 1].name);
+  // } while ();
+}
+
+void assignNewItemName(struct MenuItem *pMenuItem, short int index)
+{
+  char nameBuff[50] = "";
+  size_t stringLength = 0;
+
+  do {
+    printf("\nTulis nama item yang ingin ditambahkan (Max 48 karakter): ");
+    scanf("%48[^\n]", nameBuff);
+    
+    while(getchar() != '\n');
+
+    stringLength = strlen(nameBuff);
+  } while (stringLength < 1 || stringLength > 49);
+
+  strcpy(pMenuItem[index].name, nameBuff);
+}
+
+void assignNewItemStock(struct MenuItem *pMenuItem, short int index)
+{
+  short int stockBuff = 0;
+
+  do {
+    printf("\nIsi stok: ");
+    scanf("%hd", &stockBuff);
+    
+    while(getchar() != '\n');
+
+  } while (stockBuff < 1);
+  
+  pMenuItem[index].stock = stockBuff;
+}
+
+void assignNewItemPrice(struct MenuItem *pMenuItem, short int index)
+{
+  int priceBuff = 0;
+
+  do {
+    printf("\nTulis harga: ");
+    scanf("%d", &priceBuff);
+    
+    while(getchar() != '\n');
+
+  } while (priceBuff < 1);
+  
+  pMenuItem[index].price = priceBuff;
+}
+
+void saveNewItem(struct MenuItem *pMenuItem, short int index)
+{
+  FILE *file = fopen("file.txt", "a");
+  
+  if (file == NULL) {
+    printf("Gagal menyimpan item baru!\n");
+    exit(1);
+  }
+
+  if (fprintf(file, "%s,%hd,%d\n", pMenuItem[index].name, pMenuItem[index].stock, pMenuItem[index].price) < 0) {
+    printf("Terjadi keasalahan saat menyimpan item baru!\n");
+    exit(1);
+  }
+
+  fclose(file);
 }
