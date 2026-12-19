@@ -520,7 +520,7 @@ void saveNewItem(struct MenuItem *pMenuItem, short int index)
     exit(1);
   }
 
-  if (fprintf(file, "%s,%hd,%d", pMenuItem[index].name, pMenuItem[index].stock, pMenuItem[index].price) < 0) {
+  if (fprintf(file, "%s,%hd,%d\n", pMenuItem[index].name, pMenuItem[index].stock, pMenuItem[index].price) < 0) {
     printf("Terjadi keasalahan saat menyimpan item baru!\n");
     exit(1);
   }
