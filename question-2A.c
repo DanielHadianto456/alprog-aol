@@ -542,7 +542,7 @@ int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int i
     return i;
   }
 
-  return 0;
+  return -1;
 }
 
 void restockItem(struct MenuItem *pMenuItem)
@@ -563,7 +563,7 @@ void restockItem(struct MenuItem *pMenuItem)
 void handleRestock(struct MenuItem *menuItems, short int arrayLength)
 {
   int itemIdBuff = 0;
-  int itemIndexBuff = 0;
+  int itemIndexBuff = -1;
 
   do {
     printf("Masukkan ID item yang ingin anda restok: ");
@@ -572,7 +572,7 @@ void handleRestock(struct MenuItem *menuItems, short int arrayLength)
     while(getchar() != '\n');
 
     itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
-  } while (!itemIndexBuff);
+  } while (itemIndexBuff < 0);
 
   restockItem(&menuItems[itemIndexBuff]);
 }
