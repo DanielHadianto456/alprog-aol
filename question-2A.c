@@ -41,7 +41,12 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
 void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
 void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
-void saveNewItem(struct MenuItem *pMenuItem, short int index);
+void saveAppendNewItem(struct MenuItem *pMenuItem, short int index);
+void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
+
+int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
+void restockItem(struct MenuItem *pMenuItem);
+void handleRestock(struct MenuItem *menuItems, short int arrayLength);
 
 int main()
 {
@@ -414,7 +419,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          printf("foo1\n");
+          handleRestock(*pMenuItem, *arrayLength);
           break;
         }
       case '2':
@@ -450,7 +455,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   assignNewItemName(temp, targetIndex);
   assignNewItemStock(temp, targetIndex);
   assignNewItemPrice(temp, targetIndex);
-  saveNewItem(temp, targetIndex);
+  saveAppendNewItem(temp, targetIndex);
   // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
@@ -511,7 +516,7 @@ void assignNewItemPrice(struct MenuItem *pMenuItem, short int index)
   pMenuItem[index].price = priceBuff;
 }
 
-void saveNewItem(struct MenuItem *pMenuItem, short int index)
+void saveAppendNewItem(struct MenuItem *pMenuItem, short int index)
 {
   FILE *file = fopen("file.txt", "a");
   
@@ -526,4 +531,76 @@ void saveNewItem(struct MenuItem *pMenuItem, short int index)
   }
 
   fclose(file);
+}
+
+void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength)
+{
+  FILE *file = fopen("file.txt", "w");
+
+  if (file == NULL) {
+    printf("Gagal menyimpan semua item baru!\n");
+    
+    fclose(file);
+    
+    exit(1);
+  }
+
+  for (int i = 0; i < arrayLength; i++) {
+    if (fprintf(file, "%s,%hd,%d\n", menuItems[i].name, menuItems[i].stock, menuItems[i].price) < 0) {
+      printf("Terjadi kesalahan saat menyimpan semua item baru!\n");
+      
+      fclose(file);
+      
+      exit(1);
+    }
+  }
+
+  fclose(file);
+}
+
+int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    if (menuItems[i].id != id) {
+      continue;
+    }
+
+    return i;
+  }
+
+  return -1;
+}
+
+void restockItem(struct MenuItem *pMenuItem)
+{
+  short int stockBuff = 0;
+
+  do {
+    printf("Tulis kuantitas stok: ");
+    
+    scanf("%hd", &stockBuff);
+    while(getchar() != '\n');
+
+  } while (stockBuff < 1);
+
+  pMenuItem->stock += stockBuff;
+}
+
+void handleRestock(struct MenuItem *menuItems, short int arrayLength)
+{
+  int itemIdBuff = 0;
+  int itemIndexBuff = -1;
+
+  do {
+    printf("Masukkan ID item yang ingin anda restok: ");
+  
+    scanf("%d", &itemIdBuff);
+    while(getchar() != '\n');
+
+    itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
+  } while (itemIndexBuff < 0);
+
+  restockItem(&menuItems[itemIndexBuff]);
+
+  saveWriteNewItem(menuItems, arrayLength);
 }
