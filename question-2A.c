@@ -49,7 +49,7 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
 void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag);
-void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index);
+void removeItem(struct MenuItem **menuItems, short int *arrayLength, int index);
 
 int main()
 {
@@ -589,10 +589,12 @@ void restockItem(struct MenuItem *pMenuItem)
   pMenuItem->stock += stockBuff;
 }
 
-void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index)
+void removeItem(struct MenuItem **menuItems, short int *arrayLength, int index)
 {
+  struct MenuItem *tempMenuItems = *menuItems;
+
   for (int i = index; i < *arrayLength - 1; i++) {
-    menuItems[i] = menuItems[i + 1];
+    tempMenuItems[i] = tempMenuItems[i + 1];
   }
 
   *arrayLength -= 1;
@@ -621,7 +623,7 @@ void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, 
       }
     case REMOVE_ITEM_FLAG:
       {
-        removeItem(tempMenuItems, arrayLength, itemIndexBuff);
+        removeItem(menuItems, arrayLength, itemIndexBuff);
         break;
       }
     default:
