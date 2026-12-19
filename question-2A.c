@@ -48,7 +48,7 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
-void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, char flag);
+void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag);
 void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index);
 
 int main()
@@ -422,7 +422,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          handleRestockOrRemove(*pMenuItem, arrayLength, RESTOCK_ITEM_FLAG);
+          handleRestockOrRemove(pMenuItem, arrayLength, RESTOCK_ITEM_FLAG);
           break;
         }
       case '2':
@@ -432,7 +432,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
         }
       case '3':
         {
-          handleRestockOrRemove(*pMenuItem, arrayLength, REMOVE_ITEM_FLAG);
+          handleRestockOrRemove(pMenuItem, arrayLength, REMOVE_ITEM_FLAG);
           break;
         }
     }
@@ -598,10 +598,11 @@ void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index)
   *arrayLength -= 1;
 }
 
-void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, char flag)
+void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag)
 {
   int itemIdBuff = 0;
   int itemIndexBuff = -1;
+  struct MenuItem *tempMenuItems = *menuItems;
 
   do {
     printf("Pilih item berdasarkan ID: ");
@@ -609,18 +610,18 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, c
     scanf("%d", &itemIdBuff);
     while(getchar() != '\n');
 
-    itemIndexBuff = findItemIndex(menuItems, *arrayLength, itemIdBuff); 
+    itemIndexBuff = findItemIndex(tempMenuItems, *arrayLength, itemIdBuff); 
   } while (itemIndexBuff < 0);
 
   switch (flag) {
     case RESTOCK_ITEM_FLAG:
       {
-        restockItem(&menuItems[itemIndexBuff]);
+        restockItem(&tempMenuItems[itemIndexBuff]);
         break;
       }
     case REMOVE_ITEM_FLAG:
       {
-        removeItem(menuItems, arrayLength, itemIndexBuff);
+        removeItem(tempMenuItems, arrayLength, itemIndexBuff);
         break;
       }
     default:
@@ -630,5 +631,5 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, c
       }
   }
 
-  saveWriteNewItem(menuItems, *arrayLength);
+  saveWriteNewItem(tempMenuItems, *arrayLength);
 }

@@ -1,5 +1,5 @@
+Snickers,31,25000
 testing,20,200
-Snickers,30,25000
 Kinder Joy,9,30000
 Beng Beng,8,15000
 Milo,4,20000
