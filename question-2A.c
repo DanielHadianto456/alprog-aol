@@ -557,7 +557,7 @@ void restockItem(struct MenuItem *pMenuItem)
 
   } while (stockBuff < 1);
 
-  pMenuItem->stock = stockBuff;
+  pMenuItem->stock += stockBuff;
 }
 
 void handleRestock(struct MenuItem *menuItems, short int arrayLength)
