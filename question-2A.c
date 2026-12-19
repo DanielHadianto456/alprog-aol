@@ -7,6 +7,8 @@
 #define DEBIT_CARD_NUMBER 9
 #define LINE "+----+--------------------+------------+-------+\n"
 #define ADMIN_PASS "admin123"
+#define RESTOCK_ITEM_FLAG 101
+#define REMOVE_ITEM_FLAG 102
 
 struct MenuItem {
   char name[50];
@@ -46,7 +48,7 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
-void handleRestock(struct MenuItem *menuItems, short int arrayLength);
+void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag);
 
 int main()
 {
@@ -419,7 +421,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          handleRestock(*pMenuItem, *arrayLength);
+          handleRestockOrRemove(*pMenuItem, *arrayLength, RESTOCK_ITEM_FLAG);
           break;
         }
       case '2':
@@ -586,7 +588,7 @@ void restockItem(struct MenuItem *pMenuItem)
   pMenuItem->stock += stockBuff;
 }
 
-void handleRestock(struct MenuItem *menuItems, short int arrayLength)
+void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag)
 {
   int itemIdBuff = 0;
   int itemIndexBuff = -1;
@@ -600,7 +602,22 @@ void handleRestock(struct MenuItem *menuItems, short int arrayLength)
     itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
   } while (itemIndexBuff < 0);
 
-  restockItem(&menuItems[itemIndexBuff]);
+  switch (flag) {
+    case RESTOCK_ITEM_FLAG:
+      {
+        restockItem(&menuItems[itemIndexBuff]);
+        break;
+      }
+    case REMOVE_ITEM_FLAG:
+      {
+        break;
+      }
+    default:
+      {
+        printf("DEBUG: incorrect flag!\n");
+        return;
+      }
+  }
 
   saveWriteNewItem(menuItems, arrayLength);
 }
