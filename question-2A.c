@@ -7,6 +7,8 @@
 #define DEBIT_CARD_NUMBER 9
 #define LINE "+----+--------------------+------------+-------+\n"
 #define ADMIN_PASS "admin123"
+#define RESTOCK_ITEM_FLAG 101
+#define REMOVE_ITEM_FLAG 102
 
 struct MenuItem {
   char name[50];
@@ -46,7 +48,8 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
-void handleRestock(struct MenuItem *menuItems, short int arrayLength);
+void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag);
+void removeItem(struct MenuItem **menuItems, short int *arrayLength, int index);
 
 int main()
 {
@@ -419,7 +422,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          handleRestock(*pMenuItem, *arrayLength);
+          handleRestockOrRemove(pMenuItem, arrayLength, RESTOCK_ITEM_FLAG);
           break;
         }
       case '2':
@@ -429,7 +432,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
         }
       case '3':
         {
-          printf("foo3\n");
+          handleRestockOrRemove(pMenuItem, arrayLength, REMOVE_ITEM_FLAG);
           break;
         }
     }
@@ -586,21 +589,59 @@ void restockItem(struct MenuItem *pMenuItem)
   pMenuItem->stock += stockBuff;
 }
 
-void handleRestock(struct MenuItem *menuItems, short int arrayLength)
+void removeItem(struct MenuItem **menuItems, short int *arrayLength, int index)
+{
+  struct MenuItem *tempMenuItems = *menuItems;
+  
+  *arrayLength -= 1;
+
+  for (int i = index; i < *arrayLength; i++) {
+    tempMenuItems[i] = tempMenuItems[i + 1];
+  }
+
+  tempMenuItems = realloc(tempMenuItems, *arrayLength * sizeof(struct MenuItem));
+  
+  if (tempMenuItems == NULL) {
+    printf("Terjadi kesalahan saat menghapus item!\n");
+
+    exit(1);
+  }
+
+  *menuItems = tempMenuItems;
+}
+
+void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag)
 {
   int itemIdBuff = 0;
   int itemIndexBuff = -1;
+  struct MenuItem *tempMenuItems = *menuItems;
 
   do {
-    printf("Masukkan ID item yang ingin anda restok: ");
+    printf("Pilih item berdasarkan ID: ");
   
     scanf("%d", &itemIdBuff);
     while(getchar() != '\n');
 
-    itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
+    itemIndexBuff = findItemIndex(tempMenuItems, *arrayLength, itemIdBuff); 
   } while (itemIndexBuff < 0);
 
-  restockItem(&menuItems[itemIndexBuff]);
+  switch (flag) {
+    case RESTOCK_ITEM_FLAG:
+      {
+        restockItem(&tempMenuItems[itemIndexBuff]);
+        break;
+      }
+    case REMOVE_ITEM_FLAG:
+      {
+        removeItem(menuItems, arrayLength, itemIndexBuff);
+        break;
+      }
+    default:
+      {
+        printf("DEBUG: incorrect flag!\n");
+        return;
+      }
+  }
 
-  saveWriteNewItem(menuItems, arrayLength);
+  saveWriteNewItem(tempMenuItems, *arrayLength);
 }
