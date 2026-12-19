@@ -592,12 +592,22 @@ void restockItem(struct MenuItem *pMenuItem)
 void removeItem(struct MenuItem **menuItems, short int *arrayLength, int index)
 {
   struct MenuItem *tempMenuItems = *menuItems;
+  
+  *arrayLength -= 1;
 
-  for (int i = index; i < *arrayLength - 1; i++) {
+  for (int i = index; i < *arrayLength; i++) {
     tempMenuItems[i] = tempMenuItems[i + 1];
   }
 
-  *arrayLength -= 1;
+  tempMenuItems = realloc(tempMenuItems, *arrayLength * sizeof(struct MenuItem));
+  
+  if (tempMenuItems == NULL) {
+    printf("Terjadi kesalahan saat menghapus item!\n");
+
+    exit(1);
+  }
+
+  *menuItems = tempMenuItems;
 }
 
 void handleRestockOrRemove(struct MenuItem **menuItems, short int *arrayLength, char flag)
