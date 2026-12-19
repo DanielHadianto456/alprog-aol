@@ -43,6 +43,10 @@ void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
 void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
 void saveNewItem(struct MenuItem *pMenuItem, short int index);
 
+int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
+void restockItem(struct MenuItem *pMenuItem);
+void handleRestock(struct MenuItem *menuItems, short int arrayLength);
+
 int main()
 {
   char mainLoopChoice;
@@ -414,7 +418,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
     switch (option) {
       case '1':
         {
-          printf("foo1\n");
+          handleRestock(*pMenuItem, *arrayLength);
           break;
         }
       case '2':
@@ -526,4 +530,49 @@ void saveNewItem(struct MenuItem *pMenuItem, short int index)
   }
 
   fclose(file);
+}
+
+int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id)
+{
+  for (int i = 0; i < arrayLength; i++) {
+    if (menuItems[i].id != id) {
+      continue;
+    }
+
+    return i;
+  }
+
+  return 0;
+}
+
+void restockItem(struct MenuItem *pMenuItem)
+{
+  short int stockBuff = 0;
+
+  do {
+    printf("Tulis kuantitas stok: ");
+    
+    scanf("%hd", &stockBuff);
+    while(getchar() != '\n');
+
+  } while (stockBuff < 1);
+
+  pMenuItem->stock = stockBuff;
+}
+
+void handleRestock(struct MenuItem *menuItems, short int arrayLength)
+{
+  int itemIdBuff = 0;
+  int itemIndexBuff = 0;
+
+  do {
+    printf("Masukkan ID item yang ingin anda restok: ");
+  
+    scanf("%d", &itemIdBuff);
+    while(getchar() != '\n');
+
+    itemIndexBuff = findItemIndex(menuItems, arrayLength, itemIdBuff); 
+  } while (!itemIndexBuff);
+
+  restockItem(&menuItems[itemIndexBuff]);
 }
