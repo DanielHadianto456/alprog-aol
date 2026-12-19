@@ -432,7 +432,7 @@ void handleAdminFlow(struct MenuItem **pMenuItem, short int *arrayLength) {
         }
       case '3':
         {
-          printf("foo3\n");
+          handleRestockOrRemove(*pMenuItem, arrayLength, REMOVE_ITEM_FLAG);
           break;
         }
     }
@@ -620,6 +620,7 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, c
       }
     case REMOVE_ITEM_FLAG:
       {
+        removeItem(menuItems, arrayLength, itemIndexBuff);
         break;
       }
     default:
