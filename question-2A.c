@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "helpers.h"
 
 #define DEBIT_CARD_NUMBER 9
 #define LINE "+----+--------------------+------------+-------+\n"
@@ -29,12 +30,7 @@ void handlePayment(int grandTotal);
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 // void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
-void clearScreen();
-void pauseScreen();
-void printHeader(const char *title);
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength);
-
-void idleInput();
 
 bool isAdmin();
 void printAdminMenu(struct MenuItem *pMenuItem, short int arrayLength);
@@ -351,24 +347,6 @@ void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
 //   fclose(file);
 // }
 
-void clearScreen()
-{
-  printf("\033[2J\033[H");
-  fflush(stdout);
-}
-
-void pauseScreen()
-{
-  printf("\nPilih opsi yang tersedia:\n1. Beli Barang\n2. Ubah Barang\n3. Keluar\n\nSilahkan pilih opsi-opsi berikut: ");
-}
-
-void printHeader(const char *title)
-{
-  printf("=====================================\n");
-  printf("  %s\n", title);
-  printf("=====================================\n");
-}
-
 void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
 {
   sortMenuItems(pMenuItem, arrayLength);
@@ -381,13 +359,6 @@ void printItemsTable(struct MenuItem *pMenuItem, short int arrayLength)
   }
 
   printf(LINE);
-}
-
-void idleInput()
-{
-  printf("\nPress enter to continue...\n\n");
-
-  getchar();
 }
 
 bool isAdmin()
