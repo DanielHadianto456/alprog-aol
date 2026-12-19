@@ -41,7 +41,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength);
 void assignNewItemName(struct MenuItem *pMenuItem, short int targetIndex);
 void assignNewItemStock(struct MenuItem *pMenuItem, short int index);
 void assignNewItemPrice(struct MenuItem *pMenuItem, short int index);
-void saveNewItem(struct MenuItem *pMenuItem, short int index);
+void saveAppendNewItem(struct MenuItem *pMenuItem, short int index);
 
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
@@ -454,7 +454,7 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   assignNewItemName(temp, targetIndex);
   assignNewItemStock(temp, targetIndex);
   assignNewItemPrice(temp, targetIndex);
-  saveNewItem(temp, targetIndex);
+  saveAppendNewItem(temp, targetIndex);
   // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
@@ -515,7 +515,7 @@ void assignNewItemPrice(struct MenuItem *pMenuItem, short int index)
   pMenuItem[index].price = priceBuff;
 }
 
-void saveNewItem(struct MenuItem *pMenuItem, short int index)
+void saveAppendNewItem(struct MenuItem *pMenuItem, short int index)
 {
   FILE *file = fopen("file.txt", "a");
   
