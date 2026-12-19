@@ -604,7 +604,7 @@ void handleRestockOrRemove(struct MenuItem *menuItems, short int *arrayLength, c
   int itemIndexBuff = -1;
 
   do {
-    printf("Masukkan ID item yang ingin anda restok: ");
+    printf("Pilih item berdasarkan ID: ");
   
     scanf("%d", &itemIdBuff);
     while(getchar() != '\n');
