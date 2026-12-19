@@ -49,6 +49,7 @@ void saveWriteNewItem(struct MenuItem *menuItems, short int arrayLength);
 int findItemIndex(struct MenuItem *menuItems, short int arrayLength, short int id);
 void restockItem(struct MenuItem *pMenuItem);
 void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag);
+void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index);
 
 int main()
 {
@@ -586,6 +587,15 @@ void restockItem(struct MenuItem *pMenuItem)
   } while (stockBuff < 1);
 
   pMenuItem->stock += stockBuff;
+}
+
+void removeItem(struct MenuItem *menuItems, short int *arrayLength, int index)
+{
+  for (int i = index; i < *arrayLength - 1; i++) {
+    menuItems[i] = menuItems[i + 1];
+  }
+
+  *arrayLength -= 1;
 }
 
 void handleRestockOrRemove(struct MenuItem *menuItems, short int arrayLength, char flag)
