@@ -18,7 +18,7 @@ struct MenuItem {
 };
 
 void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
-void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
+// void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength);
 void displayPaymentMethods();
@@ -308,7 +308,7 @@ void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
     }
   } while(kuantitas > pMenuItem[indexBarang].stock || kuantitas <= 0);
 
-  handlePayment(pMenuItem[indexBarang].price);
+  handlePayment((pMenuItem[indexBarang].price * kuantitas));
   
   pMenuItem[indexBarang].stock -= kuantitas;
   printf("Berhasil membeli %hd %s, sisa stok : %hd\n", kuantitas, pMenuItem[indexBarang].name, pMenuItem[indexBarang].stock);
@@ -424,17 +424,8 @@ void addNewItem(struct MenuItem **pMenuItem, short int *arrayLength)
   assignNewItemStock(temp, targetIndex);
   assignNewItemPrice(temp, targetIndex);
   saveAppendNewItem(temp, targetIndex);
-  // printf("\n%s\n", temp[*arrayLength - 1].name);
 
   *pMenuItem = temp;
-  // printf("\nInput your item name (Max 49 Characters): ");
-  // scanf("%49[^\n]", temp[*arrayLength - 1].name);
-  //
-  //
-  // do {
-  //   printf("\nInput your item's initial stock: ");
-  //   scanf("%49[^\n]", temp[*arrayLength - 1].name);
-  // } while ();
 }
 
 void assignNewItemName(struct MenuItem *pMenuItem, short int index)
