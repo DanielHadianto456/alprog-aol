@@ -27,7 +27,6 @@ void handleDebitPayment();
 void handleCashPayment(int grandTotal);
 void handlePayment(int grandTotal);
 void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
-void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength);
 
 void clearScreen();
 void pauseScreen();
@@ -334,21 +333,7 @@ void buyMenuItem(struct MenuItem *pMenuItem, short int arrayLength) {
   pMenuItem[indexBarang].stock -= kuantitas;
   printf("Berhasil membeli %hd %s, sisa stok : %hd\n", kuantitas, pMenuItem[indexBarang].name, pMenuItem[indexBarang].stock);
 
-  saveItemsToFile(pMenuItem, arrayLength);
-}
-
-void saveItemsToFile(struct MenuItem *pMenuItem, short int arrayLength) {
-  FILE *file = fopen("file.txt", "w");
-  if(file == NULL) {
-    printf("Error updating file.\n");
-    return;
-  }
-
-  for(int i = 0; i < arrayLength; i++) {
-    fprintf(file, "%s,%hd,%d\n", pMenuItem[i].name, pMenuItem[i].stock, pMenuItem[i].price);
-  }
-
-  fclose(file);
+  saveWriteNewItem(pMenuItem, arrayLength);
 }
 
 void clearScreen()
