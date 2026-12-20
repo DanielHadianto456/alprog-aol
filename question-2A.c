@@ -19,7 +19,6 @@ struct MenuItem {
 
 void sortMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
 void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength);
-void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength);
 void assignItemIds(struct MenuItem *pMenuItem, short int arrayLength);
 void populateItems(struct MenuItem **pMenuItem, short int *pArrayLength);
 void displayPaymentMethods();
@@ -121,25 +120,6 @@ void printMenuItems(struct MenuItem *pMenuItem, short int arrayLength)
 {
   for (int i = 0; i < arrayLength; i++) {
     printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", pMenuItem[i].id, pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
-  }
-}
-
-void searchMenuItem(struct MenuItem *pMenuItem, short int arrayLength)
-{
-  char buffer[100];
-  buffer[0] = '\0';
-
-  printf("Silahkan tulis nama item yang ingin dicari: ");
-  
-  scanf("%99[^\n]", buffer);
-  while(getchar() != '\n');
-
-  for (int i = 0; i < arrayLength; i++) {
-    if (strstr(pMenuItem[i].name, buffer) == NULL) {
-      continue;
-    }
-
-    printf("Item #%d\nName: %s\nPrice: %d\nStock: %hd\n", (i + 1), pMenuItem[i].name, pMenuItem[i].price, pMenuItem[i].stock);
   }
 }
 
